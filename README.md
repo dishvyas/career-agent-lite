@@ -4,7 +4,7 @@ Career Agent Lite is a local-first workflow kit for evaluating jobs, tailoring a
 
 It does not auto-apply, does not send outreach for you, and does not require API keys inside this tool. The workflow is intentionally human-in-the-loop: you review outputs, record a decision, and only then update tracker state.
 
-This folder is intentionally separate from the main FastAPI project. The API in this repo is a backend system for AI-assisted application tailoring. Career Agent Lite is the lighter file-and-script workflow for collecting jobs, organizing candidate context, and guiding external coding agents with consistent instructions.
+This repository is intentionally standalone. Career Agent Lite is a lightweight file-and-script workflow for collecting jobs, organizing candidate context, and guiding external coding agents with consistent instructions.
 
 ## What Is Included
 
@@ -23,22 +23,22 @@ This is the fastest way to see the tool end to end without live ATS scanning:
 
 1. Create a workspace copy from the template:
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/init_workspace.py \
+python3 scripts/init_workspace.py \
   --target ./career_workspace
 ```
 2. Validate the workspace:
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/doctor.py \
+python3 scripts/doctor.py \
   --workspace ./career_workspace
 ```
 3. Copy in the fictional demo job:
 ```bash
-cp tools/career_agent_lite/examples/demo_job.md \
+cp examples/demo_job.md \
   ./career_workspace/jobs/inbox/demo-job.md
 ```
 4. Prepare a pipeline prompt:
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/prepare_prompt.py \
+python3 scripts/prepare_prompt.py \
   --workspace ./career_workspace \
   --job ./career_workspace/jobs/inbox/demo-job.md \
   --workflow pipeline
@@ -47,12 +47,12 @@ cp tools/career_agent_lite/examples/demo_job.md \
 6. Save the requested files under `./career_workspace/outputs/demo-job/`.
 7. Validate and package the result:
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/validate_outputs.py \
+python3 scripts/validate_outputs.py \
   --workspace ./career_workspace \
   --job-slug demo-job \
   --workflow pipeline
 
-./.venv/bin/python tools/career_agent_lite/scripts/package_application.py \
+python3 scripts/package_application.py \
   --workspace ./career_workspace \
   --job-slug demo-job
 ```
@@ -92,7 +92,7 @@ Career Agent Lite is designed so your candidate context, job files, prompts, dra
 Create a real working copy from the template:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/init_workspace.py \
+python3 scripts/init_workspace.py \
   --target ./career_workspace
 ```
 
@@ -104,7 +104,7 @@ The real-use recommendation is to work from `./career_workspace`, not directly i
 Print a lightweight workspace summary:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/workspace_status.py \
+python3 scripts/workspace_status.py \
   --workspace ./career_workspace
 ```
 
@@ -124,8 +124,8 @@ For a live-demo path that avoids ATS dependencies, use:
 Validate a workspace layout:
 
 ```bash
-python tools/career_agent_lite/scripts/doctor.py \
-  --workspace tools/career_agent_lite/workspace_template
+python3 scripts/doctor.py \
+  --workspace workspace_template
 ```
 
 The doctor script checks required files and directories, prints clear status markers, and exits non-zero if anything is missing.
@@ -135,8 +135,8 @@ The doctor script checks required files and directories, prints clear status mar
 Fetch public jobs from supported ATS platforms and write normalized markdown files into `jobs/inbox/`:
 
 ```bash
-python tools/career_agent_lite/scripts/scan_portals.py \
-  --workspace tools/career_agent_lite/workspace_template
+python3 scripts/scan_portals.py \
+  --workspace workspace_template
 ```
 
 Supported ATS sources in this MVP:
@@ -150,9 +150,9 @@ Supported ATS sources in this MVP:
 Build a single prompt file for a workflow and job:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/prepare_prompt.py \
-  --workspace tools/career_agent_lite/workspace_template \
-  --job tools/career_agent_lite/workspace_template/jobs/inbox/example-job.md \
+python3 scripts/prepare_prompt.py \
+  --workspace workspace_template \
+  --job examples/demo_job.md \
   --workflow evaluate
 ```
 
@@ -172,8 +172,8 @@ For `evaluate`, `tailor`, and `pipeline`, the prompt now asks for both human-rea
 Check that agent-written output files exist and follow the expected minimum structure:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/validate_outputs.py \
-  --workspace tools/career_agent_lite/workspace_template \
+python3 scripts/validate_outputs.py \
+  --workspace workspace_template \
   --job-slug example-company-backend-engineer-123 \
   --workflow pipeline
 ```
@@ -185,8 +185,8 @@ This validates required markdown files, required JSON companion files, and `trac
 Create a compact human approval artifact from validated pipeline outputs:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/package_application.py \
-  --workspace tools/career_agent_lite/workspace_template \
+python3 scripts/package_application.py \
+  --workspace workspace_template \
   --job-slug example-company-backend-engineer-123
 ```
 
@@ -197,8 +197,8 @@ This writes `application_review.md` under `outputs/<job-slug>/`. It is meant to 
 Record the human decision after reviewing `application_review.md`:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py \
-  --workspace tools/career_agent_lite/workspace_template \
+python3 scripts/record_decision.py \
+  --workspace workspace_template \
   --job-slug example-company-backend-engineer-123 \
   --decision apply
 ```
@@ -214,9 +214,9 @@ Decision meanings:
 Append a validated tracker row into `tracker/applications.csv`:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/update_tracker.py \
-  --workspace tools/career_agent_lite/workspace_template \
-  --tracker-row tools/career_agent_lite/workspace_template/outputs/example-company-backend-engineer-123/tracker_row.json \
+python3 scripts/update_tracker.py \
+  --workspace workspace_template \
+  --tracker-row workspace_template/outputs/example-company-backend-engineer-123/tracker_row.json \
   --require-decision
 ```
 
@@ -227,9 +227,9 @@ Duplicate rows are skipped using the combination of company, title, and source U
 Move a reviewed job from `jobs/inbox/` to `jobs/processed/`:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/promote_job.py \
-  --workspace tools/career_agent_lite/workspace_template \
-  --job tools/career_agent_lite/workspace_template/jobs/inbox/example-job.md \
+python3 scripts/promote_job.py \
+  --workspace workspace_template \
+  --job workspace_template/jobs/inbox/example-job.md \
   --status processed \
   --require-decision
 ```
@@ -241,7 +241,7 @@ This refuses to overwrite an existing processed file. When `--require-decision` 
 Create or update a deterministic follow-up row from `decision.json` and `tracker_row.json`:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/sync_followup.py \
+python3 scripts/sync_followup.py \
   --workspace ./career_workspace \
   --job-slug example-company-backend-engineer-123 \
   --mark-applied
@@ -258,14 +258,14 @@ Status meanings:
 Show grouped follow-up rows:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/followup_helper.py \
+python3 scripts/followup_helper.py \
   --workspace ./career_workspace
 ```
 
 Optional due-date filter:
 
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/followup_helper.py \
+python3 scripts/followup_helper.py \
   --workspace ./career_workspace \
   --due-before 2026-06-15
 ```
@@ -278,7 +278,7 @@ Zero-token scan means the job discovery step uses no LLM calls. The scanner read
 
 1. Initialize a real workspace:
 ```bash
-./.venv/bin/python tools/career_agent_lite/scripts/init_workspace.py \
+python3 scripts/init_workspace.py \
   --target ./career_workspace
 ```
 2. Run `doctor.py` against `./career_workspace`.

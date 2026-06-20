@@ -102,33 +102,33 @@ def build_review_markdown(
     next_commands = "\n".join(
         [
             "```bash",
-            "./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py \\",
+            "python3 scripts/record_decision.py \\",
             f"  --workspace {workspace} \\",
             f"  --job-slug {job_slug} \\",
             "  --decision apply",
             "",
-            "./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py \\",
+            "python3 scripts/record_decision.py \\",
             f"  --workspace {workspace} \\",
             f"  --job-slug {job_slug} \\",
             "  --decision hold \\",
             '  --notes "Need to verify requirements"',
             "",
-            "./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py \\",
+            "python3 scripts/record_decision.py \\",
             f"  --workspace {workspace} \\",
             f"  --job-slug {job_slug} \\",
             "  --decision skip \\",
             '  --notes "Does not meet language requirement"',
             "",
-            "./.venv/bin/python tools/career_agent_lite/scripts/validate_outputs.py \\",
+            "python3 scripts/validate_outputs.py \\",
             f"  --workspace {workspace} \\",
             f"  --job-slug {job_slug} \\",
             "  --workflow pipeline",
             "",
-            "./.venv/bin/python tools/career_agent_lite/scripts/update_tracker.py \\",
+            "python3 scripts/update_tracker.py \\",
             f"  --workspace {workspace} \\",
             f"  --tracker-row {output_dir / 'tracker_row.json'}",
             "",
-            "./.venv/bin/python tools/career_agent_lite/scripts/promote_job.py \\",
+            "python3 scripts/promote_job.py \\",
             f"  --workspace {workspace} \\",
             f"  --job {workspace / 'jobs' / 'inbox' / f'{job_slug}.md'} \\",
             "  --status processed",
@@ -185,15 +185,15 @@ def build_review_markdown(
             "",
             "## Decision command",
             "",
-            "./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py "
+            "python3 scripts/record_decision.py "
             f"--workspace {workspace} --job-slug {job_slug} --decision apply",
             (
-                "./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py "
+                "python3 scripts/record_decision.py "
                 f'--workspace {workspace} --job-slug {job_slug} --decision hold --notes '
                 '"Need to verify requirements"'
             ),
             (
-                "./.venv/bin/python tools/career_agent_lite/scripts/record_decision.py "
+                "python3 scripts/record_decision.py "
                 f'--workspace {workspace} --job-slug {job_slug} --decision skip --notes '
                 '"Does not meet language requirement"'
             ),

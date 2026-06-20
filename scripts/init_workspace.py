@@ -45,12 +45,12 @@ def init_workspace(target: Path, force: bool) -> tuple[list[str], bool]:
             f"✅ Workspace created: {target}",
             "Suggested next commands:",
             (
-                "./.venv/bin/python tools/career_agent_lite/scripts/doctor.py "
+                "python3 scripts/doctor.py "
                 f"--workspace {target}"
             ),
             f"Edit {target / 'cv.md'}, {target / 'profile.yml'}, and {target / 'constraints.md'}",
             (
-                "./.venv/bin/python tools/career_agent_lite/scripts/scan_portals.py "
+                "python3 scripts/scan_portals.py "
                 f"--workspace {target}"
             ),
         ]
