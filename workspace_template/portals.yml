@@ -1,0 +1,13 @@
+companies:
+  - name: Example Company
+    ats: lever
+    slug: example
+    enabled: false
+  - name: Example Greenhouse Company
+    ats: greenhouse
+    slug: examplegreenhouse
+    enabled: false
+  - name: Example Ashby Company
+    ats: ashby
+    slug: exampleashby
+    enabled: false

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrackerRow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company",
+    "title",
+    "status",
+    "source_url"
+  ],
+  "properties": {
+    "company": { "type": "string" },
+    "title": { "type": "string" },
+    "status": { "type": "string" },
+    "source_url": { "type": "string", "format": "uri" },
+    "notes": { "type": "string" },
+    "next_action": { "type": "string" }
+  }
+}

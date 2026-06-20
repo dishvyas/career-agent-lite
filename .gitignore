@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local workspaces with private candidate/job data
+career_workspace/
+career_workspaces/
+*_career_workspace/
+
+# Generated outputs
+workspace_template/outputs/prompts/
+workspace_template/outputs/*/

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeChanges",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "role_target",
+    "company",
+    "review_required"
+  ],
+  "properties": {
+    "role_target": { "type": "string" },
+    "company": { "type": "string" },
+    "source_job_file": { "type": "string" },
+    "positioning_angle": { "type": "string" },
+    "changed_sections": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "removed_or_deemphasized_sections": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "keywords_added": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "honesty_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "review_required": { "type": "boolean" }
+  }
+}

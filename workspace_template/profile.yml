@@ -1,0 +1,9 @@
+name: Example Candidate
+target_titles:
+  - Software Engineer
+  - Backend Engineer
+target_locations:
+  - Remote
+  - Berlin
+work_authorization:
+  - Germany
